@@ -1,0 +1,15 @@
+{
+  "run": "shadow",
+  "rows": [
+    {
+      "id": "b0",
+      "bank": "bank-b",
+      "tick": 10
+    },
+    {
+      "id": "b1",
+      "bank": "bank-b",
+      "tick": 11
+    }
+  ]
+}

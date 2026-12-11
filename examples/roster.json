@@ -1,0 +1,54 @@
+{
+  "run": "shadow",
+  "part": "main",
+  "rows": [
+    {
+      "id": "a0",
+      "bank": "bank-a",
+      "tick": 10,
+      "payload": "2100"
+    },
+    {
+      "id": "a1",
+      "bank": "bank-a",
+      "tick": 11,
+      "payload": "2101"
+    },
+    {
+      "id": "a2",
+      "bank": "bank-a",
+      "tick": 13,
+      "payload": "2102"
+    },
+    {
+      "id": "a3",
+      "bank": "bank-a",
+      "tick": 14,
+      "payload": "2103"
+    },
+    {
+      "id": "b0",
+      "bank": "bank-b",
+      "tick": 10,
+      "payload": "2200"
+    },
+    {
+      "id": "b1",
+      "bank": "bank-b",
+      "tick": 11,
+      "payload": "2201"
+    },
+    {
+      "id": "b2",
+      "bank": "bank-b",
+      "tick": 13,
+      "payload": "2202"
+    },
+    {
+      "id": "b3",
+      "bank": "bank-b",
+      "tick": 14,
+      "payload": "2203"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "run": "shadow",
+  "rows": [
+    {
+      "id": "buffer",
+      "bank": "bank-b",
+      "start": 12,
+      "stop": 13
+    }
+  ]
+}

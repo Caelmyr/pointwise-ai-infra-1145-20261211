@@ -1,0 +1,9 @@
+{
+  "load": "rack",
+  "expected": 1,
+  "change": "supplier",
+  "ids": [
+    "a0",
+    "a1"
+  ]
+}
