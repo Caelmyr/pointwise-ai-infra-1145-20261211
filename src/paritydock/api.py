@@ -2,6 +2,7 @@
 from .bounds import service as bounds
 from .common import Fault
 from .handoff import service as handoff
+from .handoff.shift import shift
 from .manifest import service as manifest
 from .proposal import service as proposal
 from .reader import service as reader
@@ -62,6 +63,7 @@ GIVE = {
     "stage": manifest.stage,
     "withdraw": manifest.withdraw,
     "dispatch": handoff.dispatch,
+    "shift": shift,
     "confirm": reader.confirm,
 }
 

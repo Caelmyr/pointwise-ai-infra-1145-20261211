@@ -8,7 +8,8 @@ from .common import encoding
 
 
 def blank():
-    return {key: {} for key in ("runs", "tickets", "loads", "racks", "dispatches", "queues", "sent", "acks")}
+    return {key: {} for key in
+            ("runs", "tickets", "loads", "racks", "dispatches", "queues", "sent", "acks", "shifts")}
 
 
 class Dock:

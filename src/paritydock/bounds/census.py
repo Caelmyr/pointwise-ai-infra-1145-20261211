@@ -1,14 +1,24 @@
 """Legacy pulse-only diagnostics for a sealed inventory."""
 from collections import defaultdict
 
-from ..recorder.service import ClockMap
+from ..recorder.windows import ClockMap
 from .contracts import Census, Finding, supported
 
 
 def readings(shadow):
+    """Only roster positions are readings; a busy tick without a tensor is not one."""
+    clock = ClockMap(shadow["busy"].values())
     for row in sorted(shadow["slots"].values(), key=lambda item: item["id"]):
-        state = "fault" if row["id"] in shadow["marks"] else "clear"
-        yield Finding(row["id"], row["bank"], row["tick"], state)
+        span = clock.find(row["bank"], row["tick"])
+        if row["id"] in shadow["marks"]:
+            # A real pulse establishes a fault even while the ready lead is busy.
+            state = "fault"
+        elif span is not None:
+            # A missing pulse inside a write-busy interval cannot prove success.
+            state = "unknown"
+        else:
+            state = "clear"
+        yield Finding(row["id"], row["bank"], row["tick"], state, span)
 
 
 def totals(rows):

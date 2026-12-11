@@ -1,11 +1,12 @@
 """Build the material actually sent, joined against the sealed tensor roster."""
+from ..bounds.census import readings
 from ..common import Fault, stamp
+from ..proposal.limits import grade
 from ..roster.contracts import frozen, shutter
 from .contracts import route_bank
 
 
-def payload(state, load, ticket):
-    shadow = frozen(shutter(state, ticket["request"]["run"]))
+def payload(shadow, load, ticket):
     if ticket["seal"] != shadow["seal"] or ticket["stamp"] != load["stamp"]:
         raise Fault("source-stamp-mismatch")
     route = ticket["route"]
@@ -22,11 +23,19 @@ def payload(state, load, ticket):
 
 
 def prepare(state, load, ticket, dispatch):
+    shadow = frozen(shutter(state, ticket["request"]["run"]))
+    material = payload(shadow, load, ticket)
+    # Qualification is re-derived for the members actually handed over; a prior
+    # booking never carries an amended package past the inclusive risk limit.
+    evidence = {item.tensor: item.state for item in readings(shadow)}
+    risk = grade(evidence, load["members"], ticket["request"]["limit_bps"])
+    if not risk["eligible"]:
+        raise Fault("risk-limit", risk=risk, load=load["load"], revision=load["revision"])
     packet = {"dispatch": dispatch, "ticket": load["ticket"], "load": load["load"],
               "revision": load["revision"], "route": ticket["route"],
               "run": ticket["request"]["run"], "seal": ticket["seal"],
-              "risk": ticket["risk"], "manifest_stamp": ticket["stamp"],
-              "payload": payload(state, load, ticket)}
+              "risk": risk, "manifest_stamp": ticket["stamp"],
+              "payload": material}
     return {**packet, "digest": stamp(packet)}
 
 
